@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PROTOTYPE_BETHELAND</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PROTOTYPE_BETHELAND.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden; /* Prevent global scrolling */
+        }
+
+        .navbar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 20px;
+            height: 60px;
+            border-bottom: 1px solid #dee2e6;
+            background-color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-logo img {
+            height: 40px;
+        }
+
+        .navbar-user img {
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .main-wrapper {
+            display: flex;
+            margin-top: 60px; /* Push content below navbar */
+            height: calc(100% - 60px);
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            padding-top: 20px;
+            position: fixed;
+            top: 60px; /* Below navbar */
+            left: 0;
+            height: calc(100% - 60px);
+            overflow: hidden;
+        }
+
+            .sidebar a {
+                display: flex;
+                align-items: center;
+                padding: 10px 20px;
+                color: #333;
+                text-decoration: none;
+                font-weight: 500;
+                position: relative;
+                transition: all 0.3s ease;
+            }
+
+                .sidebar a::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 5px;
+                    height: 100%;
+                    background-color: #007bff; /* ERP blue */
+                    transform: scaleY(0);
+                    transition: transform 0.3s ease;
+                    transform-origin: top;
+                }
+
+                .sidebar a:hover::before {
+                    transform: scaleY(1);
+                }
+
+                .sidebar a:hover {
+                    background-color: #e9ecef;
+                    color: #000;
+                }
+
+                .sidebar a i {
+                    margin-right: 10px;
+                    transition: color 0.3s ease;
+                }
+
+                .sidebar a:hover i {
+                    color: #007bff;
+                }
+
+                /* Active state */
+                .sidebar a.active {
+                    background-color: #e9ecef;
+                    color: #000;
+                }
+
+                    .sidebar a.active::before {
+                        transform: scaleY(1);
+                    }
+
+                    .sidebar a.active i {
+                        color: #007bff;
+                    }
+
+        .content-area {
+            margin-left: 220px; /* Make space for sidebar */
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto; /* Scroll only content */
+            background: #fff;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        footer {
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    @functions {
+        public string IsActive(string module)
+        {
+            var currentPage = ViewContext.RouteData.Values["Page"]?.ToString() ?? "";
+            return currentPage.Contains(module, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+        }
+    }
+
+    <!-- Top Navbar (Full Width) -->
+    <div class="navbar-top">
+        <div class="navbar-logo">
+            <img src="~/images/BeTheLand.png" alt="BETHELAND Logo">
+        </div>
+        <div class="navbar-user">
+            <img src="~/images/user-avatar.png" alt="User Icon">
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a asp-page="/Index" class="@(IsActive("Index"))">
+                <i class="bi bi-house-door-fill"></i> Home
+            </a>
+            <a asp-page="/Personnel" class="@(IsActive("Personnel"))">
+                <i class="bi bi-people-fill"></i> Personnel
+            </a>
+            <a asp-page="/Developers" class="@(IsActive("Developers"))">
+                <i class="bi bi-building"></i> Developers
+            </a>
+            <a asp-page="/Property Listing" class="@(IsActive("Property Listing"))">
+                <i class="bi bi-cash-stack"></i> Properties
+            </a>
+            <a asp-page="/Reports" class="@(IsActive("Reports"))">
+                <i class="bi bi-file-earmark-bar-graph"></i> Reports
+            </a>
+            <a asp-page="/Commission" class="@(IsActive("Commission"))">
+                <i class="bi bi-receipt"></i> Commission
+            </a>
+            <a asp-page="/Property Sales" class="@(IsActive("Property Sales"))">
+                <i class="bi bi-person-circle"></i> Property Sales
+            </a>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content-area">
+            <div class="main-content">
+                @RenderBody()
+            </div>
+            <footer>
+                &copy; 2025 - PROTOTYPE_BETHELAND - Powered by: Yugtopia Real Estate Management System
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

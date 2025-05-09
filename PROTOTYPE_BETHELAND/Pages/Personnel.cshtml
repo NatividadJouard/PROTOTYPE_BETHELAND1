@@ -1,0 +1,196 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.PersonnelModel
+@{
+    ViewData["Title"] = "Personnel Management";
+}
+
+<style>
+    .erp-wrapper {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+    .filters {
+        display: flex;
+        gap: 10px;
+    }
+
+    select, input[type="text"] {
+        padding: 6px 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .add-btn {
+        background: #0275d8;
+    }
+
+        .add-btn:hover {
+            background: #025aa5;
+        }
+
+    .print-btn {
+        background: #28a745;
+    }
+
+        .print-btn:hover {
+            background: #218838;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: #fff;
+    }
+
+        table thead {
+            background: #f0f0f0;
+        }
+
+        table th, table td {
+            border: 1px solid #dcdcdc;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        table th {
+            font-weight: 600;
+            color: #333;
+        }
+
+        table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 20px;
+        color: #777;
+    }
+</style>
+
+<div class="erp-wrapper">
+    <div class="topbar">
+        <h2>Personnel Management</h2>
+        <div class="filters">
+            <select>
+                <option>Ascending</option>
+                <option>Descending</option>
+            </select>
+            <select>
+                <option>Position</option>
+                <option>Department</option>
+            </select>
+            <select>
+                <option>Date Hired</option>
+                <option>Last Updated</option>
+            </select>
+            <input type="text" placeholder="Search...">
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn add-btn" onclick="window.location.href='@Url.Page("Hire New Personnel")'">Hire New Personnel</button>
+        <button class="btn print-btn">Print</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Full Name</th>
+                <th>Primary Address</th>
+                <th>Position</th>
+                <th>Date Hired</th> <!-- ✅ Changed here -->
+                <th>Contact No.</th>
+                <th>Comm Rate</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>001</td>
+                <td>John Doe</td>
+                <td>123 Main St, Cityville</td>
+                <td>Agent</td>
+                <td>2023-02-15</td>
+                <td>09171234567</td>
+                <td>3%</td>
+            </tr>
+            <tr>
+                <td>002</td>
+                <td>Jane Smith</td>
+                <td>45 Sunset Blvd, Townsville</td>
+                <td>Broker</td>
+                <td>2022-10-05</td>
+                <td>09981234567</td>
+                <td>5%</td>
+            </tr>
+            <tr>
+                <td>003</td>
+                <td>Mark Cruz</td>
+                <td>78 Hillside Ave, Metro City</td>
+                <td>Sales Rep</td>
+                <td>2024-01-20</td>
+                <td>09221234567</td>
+                <td>2.5%</td>
+            </tr>
+            <tr>
+                <td>004</td>
+                <td>Anne Reyes</td>
+                <td>15 Riverside Rd, Baytown</td>
+                <td>Admin Staff</td>
+                <td>2021-07-12</td>
+                <td>09191234567</td>
+                <td>1.5%</td>
+            </tr>
+            <tr>
+                <td>005</td>
+                <td>Chris Lee</td>
+                <td>90 Mountain Dr, Uptown</td>
+                <td>Supervisor</td>
+                <td>2020-09-30</td>
+                <td>09051234567</td>
+                <td>4%</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

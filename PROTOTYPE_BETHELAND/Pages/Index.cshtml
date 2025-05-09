@@ -1,0 +1,308 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    .erp-dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .erp-dashboard-header h3 {
+            font-weight: bold;
+            border: 2px solid #000;
+            padding: 5px 15px;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+    .erp-search-box {
+        display: flex;
+        max-width: 300px;
+    }
+
+        .erp-search-box input {
+            flex: 1;
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .erp-search-box button {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            border-left: none;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+            background: #fff;
+        }
+
+    .dashboard-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .left-section {
+        flex: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .top-section {
+        display: flex;
+        gap: 20px;
+    }
+
+    .chart-card {
+        flex: 1;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .right-section {
+        flex: 1;
+        min-width: 250px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .calendar, .notifications {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        border: 1px solid #000;
+    }
+
+        .calendar-grid div {
+            border: 1px solid #000;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+    .notifications ul {
+        padding-left: 20px;
+        margin: 0;
+    }
+</style>
+
+<!-- Header with Welcome + Search -->
+<div class="erp-dashboard-header">
+    <h3>WELCOME, ADMIN!</h3>
+    <div class="erp-search-box">
+        <input type="text" placeholder="Search...">
+        <button><i class="bi bi-search"></i></button>
+    </div>
+</div>
+
+<!-- Dashboard Layout -->
+<div class="dashboard-container">
+    <!-- Left Section -->
+    <div class="left-section">
+        <div class="top-section">
+            <div class="chart-card">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <canvas id="lineChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right-section">
+        <!-- Calendar -->
+        <div class="calendar">
+            <div class="calendar-header">
+                <button id="prevMonth">&lt;</button>
+                <strong id="calendarTitle"></strong>
+                <button id="nextMonth">&gt;</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Calendar will be filled by JS -->
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="notifications">
+            <div class="d-flex justify-content-between mb-2">
+                <strong>Notifications</strong>
+                <button id="addNotification">+</button>
+            </div>
+            <ul id="notificationList">
+                <!-- Dummy data will load here -->
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Dynamic Calendar
+        const calendarTitle = document.getElementById('calendarTitle');
+        const calendarGrid = document.getElementById('calendarGrid');
+        let currentDate = new Date();
+
+        function renderCalendar(date) {
+            calendarGrid.innerHTML = ''; // Clear existing
+            const year = date.getFullYear();
+            const month = date.getMonth();
+
+            const firstDay = new Date(year, month, 1).getDay(); // 0 = Sun, 1 = Mon ...
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const monthNames = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+
+            calendarTitle.textContent = `${monthNames[month]} ${year}`;
+
+            const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+
+            for (let i = 0; i < totalCells; i++) {
+                const cell = document.createElement('div');
+                if (i >= firstDay && i < firstDay + daysInMonth) {
+                    cell.textContent = (i - firstDay + 1);
+                }
+                calendarGrid.appendChild(cell);
+            }
+        }
+
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar(currentDate);
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar(currentDate);
+        });
+
+        // Initialize
+        renderCalendar(currentDate);
+
+        // Dummy Notifications for Yugtopia Realty
+        const notifications = [
+            "New property listed: 2BR Condo in Laguna - ₱3.5M",
+            "Commission payout: Agent John D. - ₱75,000 released",
+            "Upcoming client visit: Villa Elena - May 18, 2025",
+            "Monthly sales report submission due May 20, 2025",
+            "New developer partnership signed: Horizon Estates",
+            "Reminder: Site inspection for Lot 45B scheduled May 22",
+            "System alert: Cashflow report generated successfully"
+        ];
+
+        function loadNotifications() {
+            const list = document.getElementById('notificationList');
+            list.innerHTML = '';
+            notifications.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+        }
+
+        // Add a new dummy notification dynamically
+        document.getElementById('addNotification').addEventListener('click', () => {
+            const newNote = "New inquiry received: Mr. Santos - Taguig Condo";
+            notifications.unshift(newNote);
+            if (notifications.length > 7) notifications.pop(); // Limit to 7 items
+            loadNotifications();
+        });
+
+        // Initialize notifications
+        loadNotifications();
+
+        // Charts (unchanged)
+        new Chart(document.getElementById('pieChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5'],
+                datasets: [{
+                    data: [20, 20, 20, 20, 20],
+                    backgroundColor: ['#76fefe', '#4bc0c0', '#36a2eb', '#007bff', '#001f3f']
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 20 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Item 1', 'Item 2', 'Item 3', 'Item 4'],
+                datasets: [
+                    { label: 'Series 1', data: [10, 15, 20, 25], backgroundColor: '#76fefe' },
+                    { label: 'Series 2', data: [5, 10, 15, 20], backgroundColor: '#4bc0c0' },
+                    { label: 'Series 3', data: [5, 5, 5, 5], backgroundColor: '#36a2eb' }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                plugins: { legend: { position: 'top' } },
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { x: { stacked: true }, y: { stacked: true } }
+            }
+        });
+
+        new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: {
+                labels: ['01/01', '01/02', '01/03', '01/04', '01/05', '01/06', '01/07', '01/08', '01/09', '01/10'],
+                datasets: [{
+                    label: 'Dataset',
+                    data: [18000, 15000, 21000, 24000, 13000, 12000, 18000, 21000, 14000, 14500],
+                    borderColor: '#76fefe',
+                    backgroundColor: '#76fefe',
+                    fill: false,
+                    tension: 0.2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, max: 25000 } }
+            }
+        });
+    </script>
+}

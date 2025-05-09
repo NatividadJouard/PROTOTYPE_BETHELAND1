@@ -1,0 +1,188 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.DevelopersModel
+@{
+    ViewData["Title"] = "Developer Management";
+}
+
+<style>
+    .erp-wrapper {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+    .filters {
+        display: flex;
+        gap: 10px;
+    }
+
+    select, input[type="text"] {
+        padding: 6px 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .add-btn {
+        background: #0275d8;
+    }
+
+        .add-btn:hover {
+            background: #025aa5;
+        }
+
+    .print-btn {
+        background: #28a745;
+    }
+
+        .print-btn:hover {
+            background: #218838;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: #fff;
+    }
+
+        table thead {
+            background: #f0f0f0;
+        }
+
+        table th, table td {
+            border: 1px solid #dcdcdc;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        table th {
+            font-weight: 600;
+            color: #333;
+        }
+
+        table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 20px;
+        color: #777;
+    }
+</style>
+
+<div class="erp-wrapper">
+    <div class="topbar">
+        <h2>Developer Management</h2>
+        <div class="filters">
+            <select>
+                <option>Ascending</option>
+                <option>Descending</option>
+            </select>
+            <select>
+                <option>Position</option>
+                <option>Company</option>
+            </select>
+            <select>
+                <option>Date Join</option>
+                <option>Date Accredited</option>
+            </select>
+            <input type="text" placeholder="Search...">
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn add-btn" onclick="window.location.href='@Url.Page("Add Developer")'">Register Developer</button>
+        <button class="btn print-btn">Print</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Company Name</th>
+                <th>Owner Name</th>
+                <th>Position</th>
+                <th>Accreditation Date</th>
+                <th>Contact No.</th>
+                <th>TIN No.</th>
+                <th>Comm Rate</th>
+                <th>Tax Rate</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Sunrise Estates</td>
+                <td>Juan Dela Cruz</td>
+                <td>CEO</td>
+                <td>2022-03-15</td>
+                <td>0917-123-4567</td>
+                <td>123-456-789</td>
+                <td>3%</td>
+                <td>12%</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Blue Horizon Realty</td>
+                <td>Maria Santos</td>
+                <td>Managing Director</td>
+                <td>2021-07-30</td>
+                <td>0918-987-6543</td>
+                <td>987-654-321</td>
+                <td>2.5%</td>
+                <td>10%</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Golden Fields Developers</td>
+                <td>Carlos Reyes</td>
+                <td>President</td>
+                <td>2023-01-10</td>
+                <td>0920-111-2233</td>
+                <td>456-789-123</td>
+                <td>4%</td>
+                <td>15%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    
+</div>

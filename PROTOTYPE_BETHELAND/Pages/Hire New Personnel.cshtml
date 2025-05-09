@@ -1,0 +1,273 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.Hire_New_PersonnelModel
+@{
+    ViewData["Title"] = "Personnel Management";
+}
+
+<style>
+    .erp-wrapper {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+    .form-section {
+        margin-top: 20px;
+        background: #fff;
+        padding: 20px;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+    }
+
+    .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #0b1e48;
+        border-bottom: 2px solid #0b1e48;
+        padding-bottom: 5px;
+        margin-bottom: 20px;
+    }
+
+    .row-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .col-3 {
+        flex: 1 1 30%;
+        min-width: 250px;
+    }
+
+    label {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .cancel-btn {
+        background: #b22222;
+    }
+
+        .cancel-btn:hover {
+            background: #8b1a1a;
+        }
+
+    .confirm-btn {
+        background: #0b1e48;
+    }
+
+        .confirm-btn:hover {
+            background: #06112a;
+        }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 20px;
+        color: #777;
+    }
+
+    @@media (max-width: 768px) {
+        .row-group {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="erp-wrapper">
+    <div class="topbar">
+        <h2>Personnel Management</h2>
+    </div>
+
+    <form method="post" class="form-section">
+        <!-- Employee & Position -->
+        <div class="section-title">Employee & Position</div>
+        <div class="row-group">
+            <div class="col-3">
+                <label>Employee ID</label>
+                <input type="text" name="employeeId" value="@Model.GeneratedEmployeeId" readonly />
+            </div>
+            <div class="col-3">
+                <label>Position</label>
+                <select name="position">
+                    <option>Select</option>
+                    <option>Agent</option>
+                    <option>Broker</option>
+                    <option>Staff</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="section-title">Full Name</div>
+        <div class="row-group">
+            <div class="col-3">
+                <label>First Name</label>
+                <input type="text" name="firstName" />
+            </div>
+            <div class="col-3">
+                <label>Middle Name</label>
+                <input type="text" name="middleName" />
+            </div>
+            <div class="col-3">
+                <label>Last Name</label>
+                <input type="text" name="lastName" />
+            </div>
+        </div>
+
+        <!-- Address -->
+        <div class="section-title">Address</div>
+        <div class="row-group">
+            <div class="col-3">
+                <label>Street/No.</label>
+                <input type="text" name="streetNo" />
+            </div>
+            <div class="col-3">
+                <label>Barangay</label>
+                <input type="text" name="barangay" />
+            </div>
+            <div class="col-3">
+                <label>Municipality</label>
+                <input type="text" name="municipality" />
+            </div>
+            <div class="col-3">
+                <label>Province</label>
+                <input type="text" name="province" />
+            </div>
+            <div class="col-3">
+                <label>ZIP Code</label>
+                <input type="text" name="zipCode" />
+            </div>
+            <div class="col-3">
+                <label>Country</label>
+                <input type="text" name="country" />
+            </div>
+        </div>
+
+        <!-- Birthdate & Contact -->
+        <div class="section-title">Birthdate & Contact</div>
+        <div class="row-group">
+            <div class="col-3">
+                <label>Birthdate</label>
+                <input type="text" name="birthdate" placeholder="MM/DD/YYYY" />
+            </div>
+            <div class="col-3">
+                <label>Gender</label>
+                <select name="gender">
+                    <option>Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="col-3">
+                <label>Email</label>
+                <input type="email" name="email" />
+            </div>
+            <div class="col-3">
+                <label>Cell No.</label>
+                <input type="text" name="cellNo" />
+            </div>
+            <div class="col-3">
+                <label>Telephone No.</label>
+                <input type="text" name="telNo" />
+            </div>
+        </div>
+
+        <!-- IDs & Commission -->
+        <div class="section-title">IDs & Commission</div>
+        <div class="row-group">
+            <div class="col-3">
+                <label>TIN ID</label>
+                <input type="text" name="tinId" />
+            </div>
+            <div class="col-3">
+                <label>PRC ID</label>
+                <input type="text" name="prcId" />
+            </div>
+            <div class="col-3">
+                <label>Commission Rate</label>
+                <input type="text" name="commissionRate" />
+            </div>
+        </div>
+
+        <!-- Emergency Contact -->
+        <div class="section-title">Emergency Contact</div>
+        <div class="row-group">
+            <div class="col-3">
+                <label>Name</label>
+                <input type="text" name="emergencyName" />
+            </div>
+            <div class="col-3">
+                <label>Relationship</label>
+                <select name="relationship">
+                    <option>Select</option>
+                    <option>Parent</option>
+                    <option>Sibling</option>
+                    <option>Spouse</option>
+                    <option>Friend</option>
+                </select>
+            </div>
+            <div class="col-3">
+                <label>Contact No.</label>
+                <input type="text" name="emergencyContact" />
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button type="button" class="btn cancel-btn" onclick="window.location.href='Personnel'">Cancel</button>
+            <button type="submit" class="btn confirm-btn">Confirm</button>
+        </div>
+    </form>
+
+    
+</div>

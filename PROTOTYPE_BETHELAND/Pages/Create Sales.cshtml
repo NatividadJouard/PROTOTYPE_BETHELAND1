@@ -1,0 +1,243 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.Create_SalesModel
+@{
+    ViewData["Title"] = "Add New Sale";
+}
+
+<style>
+    .erp-wrapper {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+    .section-title {
+        font-weight: bold;
+        color: #0b1e48;
+        margin: 20px 0 10px;
+        font-size: 16px;
+        border-bottom: 2px solid #0b1e48;
+        padding-bottom: 5px;
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .field label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        .field input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        color: #fff;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .btn-cancel {
+        background: #b22222;
+    }
+
+        .btn-cancel:hover {
+            background: #8b1a1a;
+        }
+
+    .btn-confirm {
+        background: #0b1e48;
+    }
+
+        .btn-confirm:hover {
+            background: #06264d;
+        }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 30px;
+        color: #777;
+    }
+
+    @@media (max-width: 768px) {
+        .grid-2
+
+    {
+        grid-template-columns: 1fr;
+    }
+
+    }
+</style>
+
+<div class="erp-wrapper">
+    <div class="topbar">
+        <h2>Add New Sale</h2>
+    </div>
+
+    <form>
+        <div class="section-title">Client Information</div>
+        <div class="grid-2">
+            <div class="field">
+                <label>Client No.</label>
+                <input type="text" placeholder="##">
+            </div>
+            <div class="field">
+                <label>Sales Date</label>
+                <input type="text" placeholder="MM/DD/YYYY">
+            </div>
+            <div class="field">
+                <label>Period</label>
+                <input type="text" placeholder="## YYYY">
+            </div>
+            <div class="field">
+                <label>First Name</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Middle Name</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Last Name</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Company Name</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Occupation</label> <!-- 🔥 Newly Added Field -->
+                <input type="text" placeholder="e.g., Engineer, Teacher, Business Owner">
+            </div>
+        </div>
+
+        <div class="section-title">Sales Information</div>
+        <div class="grid-2">
+            <div class="field">
+                <label>Sales Person</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Sales Manager</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Project Name</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>House Model</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Phase No.</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Block No.</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Lot No.</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Lot Size</label>
+                <input type="text">
+            </div>
+        </div>
+
+        <div class="section-title">Financial Information</div>
+        <div class="grid-2">
+            <div class="field">
+                <label>Total Contract Price</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Down Payment</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>DP Terms</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Net TCP</label>
+                <input type="text">
+            </div>
+        </div>
+
+        <div class="section-title">Commission Breakdown</div>
+        <div class="grid-2">
+            <div class="field">
+                <label>Commissionable Amount</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Broker Commission</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Seller Commission</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Total Commission</label>
+                <input type="text">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" class="btn btn-cancel" onclick="window.location.href='@Url.Page("Property_Sales")'">Cancel</button>
+            <button type="submit" class="btn btn-confirm">Confirm</button>
+        </div>
+    </form>
+
+    <div class="footer">
+        Powered by: Yugtopia Real Estate Management System
+    </div>
+</div>

@@ -1,0 +1,211 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.Property_ListingModel
+@{
+    ViewData["Title"] = "Property Listings Overview";
+}
+
+<style>
+    .erp-wrapper {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+    .filters {
+        display: flex;
+        gap: 10px;
+    }
+
+    select, input[type="text"] {
+        padding: 6px 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .add-btn {
+        background: #0275d8;
+    }
+
+        .add-btn:hover {
+            background: #025aa5;
+        }
+
+    .print-btn {
+        background: #28a745;
+    }
+
+        .print-btn:hover {
+            background: #218838;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: #fff;
+    }
+
+        table thead {
+            background: #f0f0f0;
+        }
+
+        table th, table td {
+            border: 1px solid #dcdcdc;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        table th {
+            font-weight: 600;
+            color: #333;
+        }
+
+        table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+    .status-available {
+        color: #28a745;
+        font-weight: 600;
+    }
+
+    .status-sold {
+        color: #dc3545;
+        font-weight: 600;
+    }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 20px;
+        color: #777;
+    }
+</style>
+
+<div class="erp-wrapper">
+    <div class="topbar">
+        <h2>Property Listings Overview</h2>
+        <div class="filters">
+            <select>
+                <option>Descending</option>
+                <option>Ascending</option>
+            </select>
+            <select>
+                <option>Sales Date</option>
+                <option>Project Name</option>
+            </select>
+            <input type="text" placeholder="Search...">
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn add-btn" onclick="window.location.href='@Url.Page("Add New Property")'">Register New Property</button>
+        <button class="btn print-btn">Print</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Contact Person</th>
+                <th>Position</th>
+                <th>Project Name</th>
+                <th>Phase No.</th>
+                <th>Block No.</th>
+                <th>Lot No.</th>
+                <th>Lot Size</th>
+                <th>Lot Classification</th>
+                <th>Property Type</th>
+                <th>Total Contract Price</th>
+                <th>Commission</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>REF001</td>
+                <td>John Doe</td>
+                <td>Agent</td>
+                <td>Project Alpha</td>
+                <td>1</td>
+                <td>2</td>
+                <td>15</td>
+                <td>120 sqm</td>
+                <td>Residential</td>
+                <td>House and Lot</td>
+                <td>₱2,500,000</td>
+                <td>&#x276F;</td>
+                <td class="status-available">Available</td>
+            </tr>
+            <tr>
+                <td>REF002</td>
+                <td>Jane Smith</td>
+                <td>Broker</td>
+                <td>Project Beta</td>
+                <td>2</td>
+                <td>3</td>
+                <td>22</td>
+                <td>150 sqm</td>
+                <td>Commercial</td>
+                <td>Lot Only</td>
+                <td>₱1,800,000</td>
+                <td>&#x276F;</td>
+                <td class="status-sold">Sold</td>
+            </tr>
+            <tr>
+                <td>REF003</td>
+                <td>Chris Lee</td>
+                <td>Sales Rep</td>
+                <td>Project Gamma</td>
+                <td>3</td>
+                <td>5</td>
+                <td>10</td>
+                <td>100 sqm</td>
+                <td>Residential</td>
+                <td>House Only</td>
+                <td>₱1,200,000</td>
+                <td>&#x276F;</td>
+                <td class="status-available">Available</td>
+            </tr>
+            <!-- Add more sample rows as needed -->
+        </tbody>
+    </table>
+
+    
+</div>

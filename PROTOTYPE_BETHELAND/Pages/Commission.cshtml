@@ -1,0 +1,192 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.CommissionModel
+@{
+    ViewData["Title"] = "Commission Overview";
+}
+
+<style>
+    .erp-wrapper {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+    .filters {
+        display: flex;
+        gap: 10px;
+    }
+
+    select, input[type="text"] {
+        padding: 6px 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .add-btn {
+        background: #0275d8;
+    }
+
+        .add-btn:hover {
+            background: #025aa5;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: #fff;
+    }
+
+        table thead {
+            background: #f0f0f0;
+        }
+
+        table th, table td {
+            border: 1px solid #dcdcdc;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        table th {
+            font-weight: 600;
+            color: #333;
+        }
+
+        table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 20px;
+        color: #777;
+    }
+
+    .property-ref-link {
+        color: #0275d8;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .property-ref-link:hover {
+            text-decoration: underline;
+        }
+</style>
+
+<div class="erp-wrapper">
+    <div class="topbar">
+        <h2>Commission Overview</h2>
+        <div class="filters">
+            <select>
+                <option>Reg Commission</option>
+                <option>Special Commission</option>
+            </select>
+            <input type="text" placeholder="Search...">
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn add-btn" onclick="window.location.href='@Url.Page("Add Voucher")'">Create New Voucher</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Voucher ID</th>
+                <th>Property Ref</th>
+                <th>Agent Name</th>
+                <th>Project Name</th>
+                <th>Block</th>
+                <th>Lot</th>
+                <th>Contact No.</th>
+                <th>Commissionable Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>VCH-001</td>
+                <td><a href="@Url.Page("/Properties/Details", new { refId = "REF001" })" class="property-ref-link">REF001</a></td>
+                <td>John Doe</td>
+                <td>Green Acres</td>
+                <td>12</td>
+                <td>5</td>
+                <td>09171234567</td>
+                <td>₱50,000</td>
+                <td>Approved</td>
+            </tr>
+            <tr>
+                <td>VCH-002</td>
+                <td><a href="@Url.Page("/Properties/Details", new { refId = "REF002" })" class="property-ref-link">REF002</a></td>
+                <td>Jane Smith</td>
+                <td>Sunset Villas</td>
+                <td>8</td>
+                <td>3</td>
+                <td>09981234567</td>
+                <td>₱35,000</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>VCH-003</td>
+                <td><a href="@Url.Page("/Properties/Details", new { refId = "REF003" })" class="property-ref-link">REF003</a></td>
+                <td>Mark Cruz</td>
+                <td>Lakeview Homes</td>
+                <td>5</td>
+                <td>2</td>
+                <td>09221234567</td>
+                <td>₱75,000</td>
+                <td>Paid</td>
+            </tr>
+            <tr>
+                <td>VCH-004</td>
+                <td><a href="@Url.Page("/Properties/Details", new { refId = "REF001" })" class="property-ref-link">REF001</a></td>
+                <td>Anne Reyes</td>
+                <td>Hilltop Estate</td>
+                <td>15</td>
+                <td>7</td>
+                <td>09191234567</td>
+                <td>₱42,000</td>
+                <td>Approved</td>
+            </tr>
+        </tbody>
+    </table>
+
+    
+</div>

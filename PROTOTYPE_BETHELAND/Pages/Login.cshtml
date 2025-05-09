@@ -1,0 +1,111 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.LoginModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - BETHELAND</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            background: url('/images/Background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .login-logo img {
+            width: 220px;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 2px solid #000;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-style: italic;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            background-color: #007bff;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+            .login-button:hover {
+                background-color: #0069d9;
+            }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="login-logo">
+            <img src="/images/BeTheLand.png" alt="BETHELAND Logo" />
+        </div>
+        <form method="post">
+            <input type="text" name="Username" placeholder="Email" required />
+            <input type="password" name="Password" placeholder="Password" required />
+            <a href="#" class="forgot-password">Forgot Password?</a>
+            <button type="submit" class="login-button">LOG IN</button>
+        </form>
+        @if (Model.ErrorMessage != null)
+        {
+            <p class="error">@Model.ErrorMessage</p>
+        }
+        <div class="footer">
+            Powered by: Yugtopia Real Estate Management System
+        </div>
+    </div>
+</body>
+</html>

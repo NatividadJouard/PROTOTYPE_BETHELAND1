@@ -1,0 +1,184 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.Property_SalesModel
+@{
+    ViewData["Title"] = "Sales Information";
+}
+
+<style>
+    .erp-wrapper {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+    .filters {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    select, input[type="text"] {
+        padding: 6px 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .add-btn {
+        background: #0275d8;
+    }
+
+        .add-btn:hover {
+            background: #025aa5;
+        }
+
+    .print-btn {
+        background: #28a745;
+    }
+
+        .print-btn:hover {
+            background: #218838;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: #fff;
+    }
+
+        table thead {
+            background: #f0f0f0;
+        }
+
+        table th, table td {
+            border: 1px solid #dcdcdc;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        table th {
+            font-weight: 600;
+            color: #333;
+        }
+
+        table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 20px;
+        color: #777;
+    }
+</style>
+
+<div class="erp-wrapper">
+    <div class="topbar">
+        <h2>Sales Information</h2>
+        <div class="filters">
+            <input type="text" placeholder="Search Sales...">
+            <select>
+                <option>Descending</option>
+                <option>Ascending</option>
+            </select>
+            <select>
+                <option>Sales Date</option>
+                <option>Client Name</option>
+                <option>Project Name</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn add-btn" onclick="window.location.href='@Url.Page("Create Sales")'">Create New Sale</button>
+        <button class="btn print-btn" onclick="window.print()">Print</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Client Name</th>
+                <th>Sales Person</th>
+                <th>Project Name</th>
+                <th>House Model</th>
+                <th>Phase No.</th>
+                <th>Block No.</th>
+                <th>Lot No.</th>
+                <th>Lot Size</th>
+                <th>Total Contract Price</th>
+                <th>Net TCP</th>
+                <th>Commission</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>REF-001</td>
+                <td>John Doe</td>
+                <td>Jane Smith</td>
+                <td>Greenwoods</td>
+                <td>Model A</td>
+                <td>1</td>
+                <td>2</td>
+                <td>15</td>
+                <td>150 sqm</td>
+                <td>₱2,500,000</td>
+                <td>₱2,300,000</td>
+                <td>₱150,000</td>
+            </tr>
+            <tr>
+                <td>REF-002</td>
+                <td>Mary Jane</td>
+                <td>Peter Parker</td>
+                <td>Sunrise Ville</td>
+                <td>Model B</td>
+                <td>2</td>
+                <td>5</td>
+                <td>20</td>
+                <td>120 sqm</td>
+                <td>₱3,000,000</td>
+                <td>₱2,700,000</td>
+                <td>₱200,000</td>
+            </tr>
+        </tbody>
+    </table>
+
+    
+</div>

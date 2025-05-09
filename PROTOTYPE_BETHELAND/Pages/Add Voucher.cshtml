@@ -1,0 +1,229 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.Add_VoucherModel
+@{
+    ViewData["Title"] = "Voucher Management";
+}
+
+<style>
+    .erp-wrapper {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #dcdcdc;
+        border-radius: 6px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+    .voucher-form {
+        display: flex;
+        gap: 30px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .voucher-left, .voucher-right {
+        flex: 1 1 500px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    label {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 3px;
+    }
+
+    input, select {
+        padding: 8px 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 100%;
+    }
+
+    .project-group {
+        display: flex;
+        gap: 10px;
+    }
+
+        .project-group select {
+            flex: 1;
+        }
+
+        .project-group input {
+            flex: 2;
+        }
+
+    .client-ref {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+        .client-ref a {
+            font-size: 13px;
+            color: #0275d8;
+            text-decoration: underline;
+            white-space: nowrap;
+        }
+
+    hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 20px 0;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+        justify-content: flex-end;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .confirm-btn {
+        background: #0275d8;
+    }
+
+        .confirm-btn:hover {
+            background: #025aa5;
+        }
+
+    .cancel-btn {
+        background: #dc3545;
+    }
+
+        .cancel-btn:hover {
+            background: #b52a37;
+        }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 20px;
+        color: #777;
+    }
+</style>
+
+<div class="erp-wrapper">
+    <div class="topbar">
+        <h2>Voucher Management</h2>
+    </div>
+
+    <div class="voucher-form">
+        <!-- Left Section -->
+        <div class="voucher-left">
+            <h3>Property Information</h3>
+
+            <label>Project Name:</label>
+            <div class="project-group">
+                <select>
+                    <option>Select Project</option>
+                    <option>Project A</option>
+                    <option>Project B</option>
+                </select>
+                <input type="text" placeholder="Enter specific project details" />
+            </div>
+
+            <label>Client Name:</label>
+            <div class="client-ref">
+                <input type="text" placeholder="Client Name" />
+                <a href="#">View Property Ref</a>
+            </div>
+
+            <label>Company Name:</label>
+            <input type="text" placeholder="e.g., XYZ Realty Corp." />
+
+            <label>Block No:</label>
+            <input type="text" placeholder="e.g., Block 12" />
+
+            <label>Lot:</label>
+            <input type="text" placeholder="e.g., Lot 8" />
+
+            <label>House Model:</label>
+            <input type="text" placeholder="e.g., Sapphire Model" />
+
+            <label>Date:</label>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" placeholder="MM" style="width: 60px;" />
+                <input type="text" placeholder="DD" style="width: 60px;" />
+                <input type="text" placeholder="YYYY" style="width: 80px;" />
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="voucher-right">
+            <h3>Commission Details</h3>
+
+            <label>Commissionable Amount:</label>
+            <input type="text" placeholder="Enter amount" />
+
+            <label>Commission Percentage:</label>
+            <input type="text" placeholder="%" />
+
+            <label>Total Commission:</label>
+            <input type="text" placeholder="Auto-calculated or enter" />
+
+            <label>Withholding Tax:</label>
+            <input type="text" placeholder="Enter tax amount" />
+
+            <label>Percentage Tax:</label>
+            <input type="text" placeholder="Enter tax percentage" />
+
+            <label>Net Commission:</label>
+            <input type="text" placeholder="Auto-calculated or enter" />
+
+            <label>1st Net Release:</label>
+            <input type="text" placeholder="e.g., Amount for 1st release" />
+
+            <label>2nd Net Release:</label>
+            <input type="text" placeholder="e.g., Amount for 2nd release" />
+
+            <label>3rd Net Release:</label>
+            <input type="text" placeholder="e.g., Amount for 3rd release" />
+
+            <label>4th Net Release:</label>
+            <input type="text" placeholder="e.g., Amount for 4th release" />
+
+            <label>5th Net Release:</label>
+            <input type="text" placeholder="e.g., Amount for 5th release" />
+
+            <label>Net Balance Commission:</label>
+            <input type="text" placeholder="Remaining balance" />
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn confirm-btn">Confirm</button>
+        <button class="btn cancel-btn">Cancel</button>
+    </div>
+
+    <div class="footer">
+        Powered by: Yugtopia Real Estate Management System
+    </div>
+</div>

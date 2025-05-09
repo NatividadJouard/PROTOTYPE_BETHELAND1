@@ -1,0 +1,243 @@
+﻿@page
+@model PROTOTYPE_BETHELAND.Pages.Add_New_PropertyModel
+@{
+    ViewData["Title"] = "Add New Property";
+}
+
+<style>
+    .form-wrapper {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+    .section {
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        font-weight: bold;
+        font-size: 16px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        align-items: center;
+    }
+
+    label {
+        font-size: 14px;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    input[type="text"], select {
+        width: 100%;
+        padding: 6px 10px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+        .form-row > div {
+            flex: 1;
+        }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #dcdcdc;
+        margin: 20px 0;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 8px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        color: #fff;
+    }
+
+    .btn-cancel {
+        background: #c82333;
+    }
+
+    .btn-confirm {
+        background: #004085;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 5px;
+    }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px;
+            width: 200px;
+        }
+
+        .search-box i {
+            font-size: 16px;
+            color: #888;
+        }
+</style>
+
+<div class="form-wrapper">
+    <div class="header">
+        <h2>ABCD#### <span style="font-size: 14px; font-weight: normal;">General Info</span></h2>
+        <div class="search-box">
+            <input type="text" placeholder="Search...">
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Developer</div>
+        <div class="form-grid">
+            <div>
+                <label>Company Name</label>
+                <input type="text" name="CompanyName" placeholder="">
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Representative</div>
+        <div class="form-row">
+            <div>
+                <label>First Name</label>
+                <input type="text" name="FirstName">
+            </div>
+            <div>
+                <label>Middle Name</label>
+                <input type="text" name="MiddleName">
+            </div>
+            <div>
+                <label>Last Name</label>
+                <input type="text" name="LastName">
+            </div>
+            <div>
+                <label>Position</label>
+                <input type="text" name="Position">
+            </div>
+        </div>
+        <div class="form-grid" style="margin-top: 15px;">
+            <div>
+                <label>Reference</label>
+                <input type="text" name="Reference">
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="section">
+        <div class="form-row">
+            <div>
+                <label>Type of Registry</label>
+                <select name="TypeOfRegistry">
+                    <option value="">Select</option>
+                    <option>Titled</option>
+                    <option>Tax Declaration</option>
+                    <option>Others</option>
+                </select>
+            </div>
+            <div>
+                <label>Lot Classification</label>
+                <select name="LotClassification">
+                    <option value="">Select</option>
+                    <option>Residential</option>
+                    <option>Commercial</option>
+                </select>
+            </div>
+            <div>
+                <label>Lot No.</label>
+                <input type="text" name="LotNo">
+            </div>
+            <div>
+                <label>Lot Size</label>
+                <input type="text" name="LotSize">
+            </div>
+        </div>
+
+        <div class="form-grid" style="margin-top: 15px;">
+            <div>
+                <label>Project Name</label>
+                <input type="text" name="ProjectName">
+            </div>
+            <div>
+                <label>House Model</label>
+                <input type="text" name="HouseModel">
+            </div>
+            <div>
+                <label>Phase No.</label>
+                <input type="text" name="PhaseNo">
+            </div>
+            <div>
+                <label>Block No.</label>
+                <input type="text" name="BlockNo">
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="section">
+        <div class="form-row">
+            <div>
+                <label>Total Contract Price</label>
+                <input type="text" name="TotalContractPrice">
+            </div>
+            <div>
+                <label>Commissionable Amount</label>
+                <input type="text" name="CommissionableAmount">
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-cancel" onclick="window.location.href='@Url.Page("Property Listing")'">Cancel</button>
+        <button class="btn btn-confirm" type="submit">Confirm</button>
+    </div>
+</div>
+
+<!-- FontAwesome for search icon -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
